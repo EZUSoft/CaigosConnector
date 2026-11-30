@@ -3,7 +3,7 @@
 /***************************************************************************
  A QGIS plugin
 CaigosConnector: Connect CAIGOS-GIS with QGIS
-        copyright            : (C) 2020 by EZUSoft
+        copyright            : (C) 2026 by EZUSoft
         email                : qgis (at) makobo.de
  ***************************************************************************/
 /***************************************************************************
@@ -16,140 +16,169 @@ CaigosConnector: Connect CAIGOS-GIS with QGIS
  ***************************************************************************/
 """
 
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
 mystat = 'down'
 import sys
 from qgis.utils import iface
-try:
-    from PyQt4.QtGui import QApplication,QMessageBox
-    from PyQt4.QtCore import QUrl, QEventLoop, QTimer,Qt
-
-
-    from PyQt4.QtNetwork import QNetworkAccessManager, QNetworkRequest
-    myqtVersion = 4
-
-except:
-    from PyQt5.QtWidgets import QApplication,QMessageBox
-    from PyQt5.QtCore import QUrl, QEventLoop, QTimer,Qt
-    from PyQt5.QtNetwork import QNetworkRequest
-    from qgis.core import QgsNetworkAccessManager
-    myqtVersion = 5
-
-try:
-    from fnc4all import *
-    from fnc4CaigosConnector import EZU366C2CC3BAD145709B8EEEB611D1D6AA
-    from fnc4CaigosConnector import EZU11DE7CED39F2439E803B738E6E678716
-except:
-    from .fnc4all import *   
-    from .fnc4CaigosConnector import EZU366C2CC3BAD145709B8EEEB611D1D6AA
-    from .fnc4CaigosConnector import EZU11DE7CED39F2439E803B738E6E678716
-
+from qgis.core import QgsNetworkAccessManager
+from qgis.PyQt.QtCore import QEventLoop, QTimer, QUrl, QSettings
+from qgis.PyQt.QtWidgets import QApplication
+from qgis.PyQt.QtNetwork import QNetworkRequest, QNetworkReply
 from os import path, remove
-    
-def EZUC8D59B20568948389B1274373D8E0990 (EZU4A245AA773D54F9EB8FE4C76EEB8A78E, LokFileName):
+
+# ...
+try:
+# ...
+    from .qt_compat import WaitCursor, QGIS_VERSION_INT, HttpStatusCodeAttribute
+    from .fnc4all import *   
+    from .fnc4CaigosConnector import EZU366C2CC3BAD145709B8EEEB611D1D6AA, EZU11DE7CED39F2439E803B738E6E678716, EZUF9FB4AE0A2B44C8B8313441BFB307407
+except ImportError:
+# ...
+    from qt_compat import WaitCursor, QGIS_VERSION_INT, HttpStatusCodeAttribute
+    from fnc4all import *   
+    from fnc4CaigosConnector import EZU366C2CC3BAD145709B8EEEB611D1D6AA, EZU11DE7CED39F2439E803B738E6E678716, EZUF9FB4AE0A2B44C8B8313441BFB307407
 
 
+def exec_loop(loop):
+# ...
+    try:
+        return loop.exec_()
+    except AttributeError:
+        return loop.exec()
 
 
+def is_no_error(reply):
+# ...
+    try:
+# ...
+        return reply.error() == QNetworkReply.NetworkError.NoError
+    except AttributeError:
+# ...
+        return reply.error() == QNetworkReply.NoError
 
 
+def EZUC8D59B20568948389B1274373D8E0990(dlURL, LokFileName, timeout_ms=300000, max_redirects=5):
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+    def write_file(filename, content):
+        if path.exists(filename):
+            remove(filename)
+        with open(filename, "wb") as f:
+            f.write(bytes(content))
 
+    manager = QgsNetworkAccessManager.instance()
+    current_url = dlURL
+    redirects = 0
+    size = None
+    status = None
 
-
-    def EZU8AF930C5B9174FD197C62D72B02373C6(LokFileName, content):
-
-            if path.exists(LokFileName):
-                remove (LokFileName)
-            out=open(LokFileName,'wb')
-            out.write(content)
-            out.close()
-            global mystat
-            mystat=content[0:50]
-
-    def onfinish():
-        EZU8AF930C5B9174FD197C62D72B02373C6(LokFileName,reply.readAll());
-        loop.quit()
-
-
-
-    request = QNetworkRequest()
-    request.setUrl(QUrl(EZU4A245AA773D54F9EB8FE4C76EEB8A78E))
-    
-    if (myqtVersion == 5):
-        manager = QgsNetworkAccessManager.instance() 
-    else:
-        manager = QNetworkAccessManager()
-    
-    reply = manager.get(request)
-    reply.setParent(None)
-    
-    loop = QEventLoop()
-    reply.finished.connect(onfinish)  
-    loop.exec_() 
-    
-
-    status=reply.attribute(QNetworkRequest.HttpStatusCodeAttribute)
-    if (status==301):
-        pass
-        redirectUrl = reply.attribute(request.RedirectionTargetAttribute)
-        request = QNetworkRequest()
-        request.setUrl(redirectUrl)
-        if (myqtVersion == 5):
-            manager = QgsNetworkAccessManager.instance() 
-        else:
-            manager = QNetworkAccessManager()
-        
-        reply = manager.get(request)
-        reply.setParent(None)
-        
+    while redirects <= max_redirects:
         loop = QEventLoop()
-        reply.finished.connect(onfinish)  
-        loop.exec_() 
-    
-    
-    
-    if path.exists(LokFileName):
-        return path.getsize(LokFileName), reply.attribute(QNetworkRequest.HttpStatusCodeAttribute),mystat
-    else:
-        return None, reply.attribute(QNetworkRequest.HttpStatusCodeAttribute)
-    reply.deleteLater()
+        timer = QTimer()
+        timer.setSingleShot(True)
+
+        request = QNetworkRequest(QUrl(current_url))
+        reply = manager.get(request)
+
+        def on_timeout():
+            reply.abort()
+            loop.quit()
+
+        def on_finished():
+            loop.quit()
+
+        timer.timeout.connect(on_timeout)
+        reply.finished.connect(on_finished)
+
+        timer.start(timeout_ms)
+        exec_loop(loop)
+
+# ...
+# ...
+        try:
+            status = reply.attribute(HttpStatusCodeAttribute) if HttpStatusCodeAttribute else None
+        except Exception:
+            status = None
+
+# ...
+        try:
+            redirect_url = reply.header(QNetworkRequest.KnownHeaders.LocationHeader)
+        except AttributeError:
+            try:
+                redirect_url = reply.header(QNetworkRequest.LocationHeader)
+            except Exception:
+                redirect_url = None
+
+# ...
+        if is_no_error(reply) and not redirect_url:
+            content = reply.readAll()
+            write_file(LokFileName, content)
+            size = path.getsize(LokFileName) if path.exists(LokFileName) else None
+            reply.deleteLater()
+            break
+
+# ...
+        if redirect_url:
+            current_url = str(redirect_url)
+            redirects += 1
+            reply.deleteLater()
+            continue
+
+# ...
+        reply.deleteLater()
+        break
+
+    return size, status
 
 
 def EZU1C9648848F904099A178AD545D77A882():
-    s = QSettings( "EZUSoft", EZU366C2CC3BAD145709B8EEEB611D1D6AA() )
-    if (s.value( "status","")==""):
-
-        ret=EZU39041CAE6C224B57B5E3F261A44FA369("https://www.makobo.de/")
-        s.setValue("status",ret[0])
+    s = QSettings("EZUSoft", EZU366C2CC3BAD145709B8EEEB611D1D6AA())
+    if s.value("status", "") == "":
+# ...
+        ret = EZU39041CAE6C224B57B5E3F261A44FA369("https://www.makobo.de/")
+        s.setValue("status", ret[0])
         if ret[0]:
-            s.setValue("status",ret[1])
+            s.setValue("status", ret[1])
+# ...
+# ...
+# ...
+        if s.value("osversion", "") == "29130F16011C1F101411165F5641": 
+            s.setValue("status", 'man')
+        if s.value("osversion", "") == "2014010406051F090F1B14": 
+            s.setValue("status", 'man')    
 
 
-
-        if (s.value("osversion","")=="29130F16011C1F101411165F5641"): s.setValue("status",b'man')
-        if (s.value("osversion","")=="2014010406051F090F1B14"): s.setValue("status",b'man')    
-
-def EZU39041CAE6C224B57B5E3F261A44FA369 (EZU4A245AA773D54F9EB8FE4C76EEB8A78E):
+def EZU39041CAE6C224B57B5E3F261A44FA369(dlURL):
     def onfinish():
-        if iface: iface.messageBar().clearWidgets()
-        onfinish.ret=reply.readAll()
+        if iface: 
+            iface.messageBar().clearWidgets()
+        onfinish.ret = reply.readAll()
         loop.quit()
     
-    def EZU4A245AA773D54F9EB8FE4C76EEB8A78E():
+    def EZU279A3D55C41548C48ADEE50C980EB2FA():
         import platform
-        fncBrowserId=platform.platform()
-        chkurl="https://www.makobo.de/links/Caigos_CheckVersion.php?"
-        return chkurl + EZU11DE7CED39F2439E803B738E6E678716() + "|" + str(EZUC86841CA58BC4846B265D42D4397141D()) + ":" + EZUF9FB4AE0A2B44C8B8313441BFB307407()
+        fncBrowserId = platform.platform()
+        chkurl = "https://www.makobo.de/links/Caigos_CheckVersion.php?"
+        return chkurl + EZU11DE7CED39F2439E803B738E6E678716() + "|" + str(QGIS_VERSION_INT) + ":" + EZUF9FB4AE0A2B44C8B8313441BFB307407()
     
     def EZUC39342A9E225496F8A7D38CB18529D36():
         EZUC39342A9E225496F8A7D38CB18529D36.time_to_wait += 10
-        if iface: iface.messageBar().clearWidgets()
-        if iface: iface.messageBar().pushMessage("Intitialisierung", "Teste Internetverbindung ....TimeOut " + str(EZUC39342A9E225496F8A7D38CB18529D36.time_to_wait) + '%')
-        if EZUC39342A9E225496F8A7D38CB18529D36.time_to_wait==110:
+        if iface: 
+            iface.messageBar().clearWidgets()
+        if iface: 
+            iface.messageBar().pushMessage("Initialisierung", "Teste Internetverbindung ....TimeOut " + str(EZUC39342A9E225496F8A7D38CB18529D36.time_to_wait) + '%')
+        if EZUC39342A9E225496F8A7D38CB18529D36.time_to_wait == 110:
             timer.stop()
             loop.quit()
 
@@ -157,17 +186,17 @@ def EZU39041CAE6C224B57B5E3F261A44FA369 (EZU4A245AA773D54F9EB8FE4C76EEB8A78E):
         self.timer.stop()
         event.accept()    
         
-
+# ...
     EZUC39342A9E225496F8A7D38CB18529D36.time_to_wait = 0
-    onfinish.ret=''
-    if iface: iface.messageBar().pushMessage("Intitialisierung", "Teste Internetverbindung ....")
-    QApplication.setOverrideCursor(Qt.WaitCursor)
+    onfinish.ret = ''
+    if iface: 
+        iface.messageBar().pushMessage("Initialisierung", "Teste Internetverbindung ....")
+    QApplication.setOverrideCursor(WaitCursor)
     request = QNetworkRequest()
-    request.setUrl(QUrl(EZU4A245AA773D54F9EB8FE4C76EEB8A78E()))
-    if (myqtVersion == 5):
-        manager = QgsNetworkAccessManager.instance() 
-    else:
-        manager = QNetworkAccessManager()
+    request.setUrl(QUrl(EZU279A3D55C41548C48ADEE50C980EB2FA()))
+    
+# ...
+    manager = QgsNetworkAccessManager.instance()
     
     reply = manager.get(request)
     reply.setParent(None)
@@ -178,17 +207,28 @@ def EZU39041CAE6C224B57B5E3F261A44FA369 (EZU4A245AA773D54F9EB8FE4C76EEB8A78E):
     timer.timeout.connect(EZUC39342A9E225496F8A7D38CB18529D36)
     timer.start()
     reply.finished.connect(onfinish) 
-    loop.exec_()
+    exec_loop(loop)
 
-    if (timer.isActive()):
+    if timer.isActive():
         timer.stop()
 
-    if iface: iface.messageBar().clearWidgets()
+    if iface: 
+        iface.messageBar().clearWidgets()
     QApplication.restoreOverrideCursor()
 
+# ...
+# ...
+# ...
+# ...
+# ...
+    antwort = onfinish.ret
+    hat_antwort = bool(antwort and len(antwort) > 0)
+    return hat_antwort, antwort
 
 
-
-    return reply.attribute(QNetworkRequest.HttpStatusCodeAttribute)==200,onfinish.ret
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...

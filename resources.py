@@ -3,7 +3,7 @@
 /***************************************************************************
  A QGIS plugin
 CaigosConnector: Connect CAIGOS-GIS with QGIS
-        copyright            : (C) 2020 by EZUSoft
+        copyright            : (C) 2026 by EZUSoft
         email                : qgis (at) makobo.de
  ***************************************************************************/
 /***************************************************************************
@@ -16,15 +16,15 @@ CaigosConnector: Connect CAIGOS-GIS with QGIS
  ***************************************************************************/
 """
 
+# ...
 
+# ...
+# ...
+# ...
+# ...
+# ...
 
-
-
-
-
-
-
-from PyQt5 import QtCore
+from qgis.PyQt import QtCore
 
 qt_resource_data = b"\
 \x00\x01\x11\xc1\

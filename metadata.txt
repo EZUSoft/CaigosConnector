@@ -8,16 +8,45 @@
 
 [general]
 name=CAIGOS Konnektor
-qgisMinimumVersion=3.4
-qgisMaximumVersion=3.99
 description=CAIGOS SQL Projekte anzeigen
+
+qgisMinimumVersion=3.0
+qgisMaximumVersion=4.99
+supportsQt6=True #16.03.26: entgegen offizieller Aussagen zwingend notwendig
+
+# Neue Zeilen für Qt6/QGIS 4 Support
+experimental=False
 
 author=EZUSoft
 email=qgis@makobo.de
-version=1.2.2
-changelog=29.03.2023 V1.2.2: 
-        - um fehlendes Feld bei Export erweitert
+version=1.3.3
+changelog=23.07.26 V1.3.3
+	- Fehler MSSQL standard_conforming_strings beseitigt
+    - Anpassungen für Plugin Checker (Bandit)
 	
+	11.05.26 V1.3.2
+	- Adjustments for Artificial Stupidity (Bandit)
+
+    16.03.26 V1.3.1
+	- grobe Fehler aus Version V1.3.0 beseitigt
+	
+	08.02.26 V1.3.0
+	- release for QGIS 4
+    - Ensuring qt6 compatibility
+	
+	22.09.25 V1.2.5: 
+        - Fehler bei Umwandlung Ebenenname in Shape-Dateiname verhindern
+		- Anpassungen für PostgreSQL V17 (standard_conforming_strings)
+		
+	04.12.24 V1.2.4: 
+        - Anpassungen an Python 3.9
+		
+	20.04.24 V1.2.3: 
+        - Liniensymbole an Offsetlinien sauber darstellen
+		
+	29.03.2023 V1.2.2: 
+        - um fehlendes Feld bei Export erweitert
+		
 	28.03.2023 V1.2.1: 
         - Fehler bei Auswahl der ADM-Datei beseitigt
 	
@@ -81,8 +110,7 @@ tags=Datenprovider,CAIGOS,Import
 category=Database
 icon=icon.png
 
-# experimental flag
-experimental=False
+
 
 # deprecated flag (applies to the whole plugin, not just a single version)
 deprecated=False

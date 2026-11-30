@@ -1,0 +1,7 @@
+[bandit]
+# B313 (xml.etree.cElementTree) und B318 (xml.dom.minidom) sind bekannte
+# False Positives fuer dieses Plugin: die Module werden hier ausschliesslich
+# zum Erzeugen/Serialisieren des selbst generierten QML-Baums genutzt,
+# niemals zum Parsen fremder/unsicherer XML-Daten.
+# Siehe auch: https://github.com/qgis/QGIS-Plugins-Website/issues/302
+skips = B313,B318

@@ -3,7 +3,7 @@
 /***************************************************************************
  A QGIS plugin
 CaigosConnector: Connect CAIGOS-GIS with QGIS
-        copyright            : (C) 2020 by EZUSoft
+        copyright            : (C) 2026 by EZUSoft
         email                : qgis (at) makobo.de
  ***************************************************************************/
 /***************************************************************************
@@ -16,17 +16,18 @@ CaigosConnector: Connect CAIGOS-GIS with QGIS
  ***************************************************************************/
 """
 
-
-
-
-
-
-
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
 
 import os.path
 try:
@@ -59,9 +60,9 @@ def EZUEC3EF0E87A7B41F0BCB1C49ECEEDCE0C (VerzNam, Rekursiv=False):
 
     
 def EZUA4E9AB9A09C14707873F50EB1D7815E2 (qDat, zDatOrBase64, Fill=False):
-
-
-
+# ...
+# ...
+# ...
     if not os.path.isfile(qDat): 
         EZUC8DCB02F1A8145AF82C8A69A43E0529B("CAIGOS Signatur '" + qDat + "'nicht gefunden")
         if zDatOrBase64:
@@ -77,37 +78,37 @@ def EZUA4E9AB9A09C14707873F50EB1D7815E2 (qDat, zDatOrBase64, Fill=False):
             return "base64:PHN2ZyB3aWR0aD0nMTAwMC4wJyBoZWlnaHQ9JzEwMDAuMCcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz4KPGxpbmUgeDE9JzAuMDAwMDAwMCcgeTE9JzAuMCcgeDI9JzEwMDAuMDAwMDAwMCcgeTI9JzEwMDAuMCcKc3R5bGU9J3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS13aWR0aDoxMC44O3N0cm9rZTpyZ2IoMjU1LDAsMCknCiAvPgo8bGluZSB4MT0nMTAwMC4wMDAwMDAwJyB5MT0nMC4wJyB4Mj0nMC4wMDAwMDAwJyB5Mj0nMTAwMC4wJwpzdHlsZT0nc3Ryb2tlLWxpbmVjYXA6cm91bmQ7c3Ryb2tlLXdpZHRoOjEwLjg7c3Ryb2tlOnJnYigyNTUsMCwwKScKIC8+CjxjaXJjbGUgY3g9JzUwMC4wMDAwMDAwJyBjeT0nNTAwLjAnIHI9JzcwLjcxMTAwMDAnCnN0eWxlPScgZmlsbC1vcGFjaXR5OiAxO2ZpbGw6cmdiKDAsMCwyNTUpO3N0cm9rZS13aWR0aDoxMC4wO3N0cm9rZTpyZ2IoMCwwLDI1NSknCi8+CjxjaXJjbGUgY3g9JzUwMC4wMDAwMDAwJyBjeT0nNTAwLjAnIHI9JzE4MC4yNzgwMDAwJwpzdHlsZT0nIGZpbGwtb3BhY2l0eTogMDtmaWxsOnJnYigyNTUsMCwwKTtzdHJva2Utd2lkdGg6MTAuMDtzdHJva2U6cmdiKDI1NSwwLDApJwovPgo8Y2lyY2xlIGN4PSc1MDAuMDAwMDAwMCcgY3k9JzUwMC4wJyByPSczNTMuNTUzMDAwMCcKc3R5bGU9JyBmaWxsLW9wYWNpdHk6IDA7ZmlsbDpyZ2IoMjU1LDAsMCk7c3Ryb2tlLXdpZHRoOjEwLjA7c3Ryb2tlOnJnYigyNTUsMCwwKScKLz4KPGNpcmNsZSBjeD0nNTAwLjAwMDAwMDAnIGN5PSc1MDAuMCcgcj0nMC4wMDAwMDAwJwpzdHlsZT0nIGZpbGwtb3BhY2l0eTogNjtmaWxsOnJnYigyNTUsMCwwKTtzdHJva2Utd2lkdGg6MTAuMDtzdHJva2U6cmdiKDAsMCwwKScKLz4KPGNpcmNsZSBjeD0nNTAwLjAwMDAwMDAnIGN5PSc1MDAuMCcgcj0nMC4wMDAwMDAwJwpzdHlsZT0nIGZpbGwtb3BhY2l0eTogNjtmaWxsOnJnYigyNTUsMCwwKTtzdHJva2Utd2lkdGg6MTAuMDtzdHJva2U6cmdiKDAsMCwwKScKLz4KPC9zdmc+"
     
     try:
-
+# ...
         bLW = True
         sEff=""
         def korr(w0,w1): 
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
 
+# ...
 
-
-
-
-
-
-
-
-
+# ...
             if bLW:
-
-
-
+# ...
+# ...
+# ...
                 wt= 1.8 * float(w1)
                 if wt < w/100:
                     wt=w/100
                 return str(wt)
             else:
-
-
-
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
                 return "1" 
             
         def neg(w, h):
@@ -120,11 +121,11 @@ def EZUA4E9AB9A09C14707873F50EB1D7815E2 (qDat, zDatOrBase64, Fill=False):
                 return str(h-float(w))
 
         
-
+# ...
         iDatNum = EZUA4368C0FEFDC4FC1977350D9EDFD8729(qDat,"r","cp1252")
         
-
-
+# ...
+# ...
         if zDatOrBase64:
             zDat = zDatOrBase64
         else:
@@ -134,7 +135,7 @@ def EZUA4E9AB9A09C14707873F50EB1D7815E2 (qDat, zDatOrBase64, Fill=False):
         sTrenn = "@"
 
         for iZeile in iDatNum:
-            debuglog(iZeile)
+# ...
             iZeile=iZeile.replace("\n","")
             if iZeile[:10] == "TOKENCHAR " : 
                 sTrenn = iZeile.split()[1]
@@ -147,8 +148,8 @@ def EZUA4E9AB9A09C14707873F50EB1D7815E2 (qDat, zDatOrBase64, Fill=False):
                 bLW = True if iZeile.split()[1] == "on" else False
                 sEff="" if iZeile.split()[1] == "on" else "vector-effect:non-scaling-stroke;"
 
-
-
+# ...
+# ...
             if iZeile[:5] == "POLY " :
                 v = iZeile.split()
                 oZeile = "<polygon points='"
@@ -159,7 +160,7 @@ def EZUA4E9AB9A09C14707873F50EB1D7815E2 (qDat, zDatOrBase64, Fill=False):
                 oDatNum.write("style='" + sEff + "fill-opacity: " + str(abs(1 - int(v[6]))) + ";fill:rgb(" + v[7] + "," + v[8] + "," + v[9] + ");stroke-width:" + korr(w,v[1]) + ";stroke:rgb(" + v[3] + "," + v[4] + "," + v[5] + ")'\n")
                 oDatNum.write(" />\n")
             
-
+# ...
             if iZeile[:4] == "ARC " :
                 v = iZeile.split()
                 Fuell=v[6]
@@ -167,14 +168,14 @@ def EZUA4E9AB9A09C14707873F50EB1D7815E2 (qDat, zDatOrBase64, Fill=False):
                 oDatNum.write("style='" + sEff + " fill-opacity: " + str(abs(1 - int(v[6]))) + ";fill:rgb(" + v[7] + "," + v[8] + "," + v[9] + ");stroke-width:" + korr(w,v[1]) + ";stroke:rgb(" + v[3] + "," + v[4] + "," + v[5] + ")'\n")                
                 oDatNum.write("/>\n")
             
-
+# ...
             if iZeile[:5] == "LINE " :
                 v = iZeile.split()
                 oDatNum.write("<line x1='" + v[6] + "' y1='" + neg(v[7], h) + "' x2='" + v[8] + "' y2='" + neg(v[9], h) + "'\n")
                 oDatNum.write("style='" + sEff + "stroke-linecap:round;stroke-width:" + korr(w,v[1]) + ";stroke:rgb(" + v[3] + "," + v[4] + "," + v[5] + ")'\n")
                 oDatNum.write(" />\n")
             
-
+# ...
             if iZeile[:4] == "SEG " :
                 v = iZeile.split()
                 oZeile = "<polyline points='"
@@ -184,21 +185,21 @@ def EZUA4E9AB9A09C14707873F50EB1D7815E2 (qDat, zDatOrBase64, Fill=False):
                 oDatNum.write("style='" + sEff + "stroke-linecap:round;fill:none;stroke-width:" + korr(w,v[1]) + ";stroke:rgb(" + v[3] + "," + v[4] + "," + v[5] + ")'\n")
                 oDatNum.write(" />\n")
             
-
+# ...
             if iZeile[:5] == "TEXT " :
+# ...
+# ...
+# ...
 
-
-
-
-
+# ...
                 v=iZeile.split(sTrenn)
-
+# ...
                 bZentr=(v[10]=='J') 
                 if bZentr:
                     m=float(v[11])
                     fX= str(w/2 - m/2)
-
-
+# ...
+# ...
                     fY=  str(h/2 - float( v[2])/4)
                 else:
                     fX= v[6]
@@ -206,12 +207,10 @@ def EZUA4E9AB9A09C14707873F50EB1D7815E2 (qDat, zDatOrBase64, Fill=False):
 
                 oDatNum.write("<text x='" + fX + "' y='" + neg(fY, h)  + "'\n")
                 oDatNum.write(("style='font-size:%spx;font-family:%s;fill:rgb(%s,%s,%s)'") % (v[2],v[1],v[3],v[4],v[5])) 
+# ...
+# ...
+                oDatNum.write(">"+v[9]+"</text>\n")
 
-
-                if myqtVersion == 5:
-                    oDatNum.write(">"+v[9]+"</text>\n")
-                else:
-                    oDatNum.write(">"+v[9].decode("cp1252")+"</text>\n")
                 
 
         oDatNum.write("</svg>")
@@ -229,5 +228,6 @@ def EZUA4E9AB9A09C14707873F50EB1D7815E2 (qDat, zDatOrBase64, Fill=False):
         exc_type, exc_obj, exc_tb = sys.exc_info()
         fname = os.path.split(exc_tb.tb_frame.f_code.co_filename)[1]
         EZU2CC2ED60E16A4317BA8BEBE4D6120301 (qDat)
+        return "base64:"
 
     

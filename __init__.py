@@ -3,7 +3,7 @@
 /***************************************************************************
  A QGIS plugin
 CaigosConnector: Connect CAIGOS-GIS with QGIS
-        copyright            : (C) 2020 by EZUSoft
+        copyright            : (C) 2026 by EZUSoft
         email                : qgis (at) makobo.de
  ***************************************************************************/
 /***************************************************************************
@@ -16,20 +16,20 @@ CaigosConnector: Connect CAIGOS-GIS with QGIS
  ***************************************************************************/
 """
 
+# ...
+# ...
+# ...
+# ...
+# ...
 
 
-
-
-
-
-
-
+# ...
 def classFactory(iface):  
-
-
-
-
-
-
+# ...
+# ...
+# ...
+# ...
+# ...
+# ...
     from .clsCaigosConnector import clsCaigosConnector
     return clsCaigosConnector(iface)
